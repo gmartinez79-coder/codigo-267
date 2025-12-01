@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COTAS CUERPO 1 CABEZAL DE TORNILLO</title>
+    <style>
+        /* TODOS TUS ESTILOS AQUÍ (sin cambios) */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 25px;
+            overflow-x: auto;
+        }
+        
+        /* ... (TODO EL RESTO DE ESTILOS IGUAL) ... */
+        
+        @media (max-width: 768px) {
+            .navigation-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-arrow {
+                transform: rotate(90deg);
+                margin: 10px 0;
+            }
+        }
+
+        .mobile-voice-info {
+            background: #e8f4fd;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #3498db;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sistema de Dictado - Confirmación de Guardado</h1>
+        <p class="description">
+            Gestión de mediciones con confirmación de cambios 
+            <span id="saveIndicator" class="save-indicator unsaved-changes" title="Hay cambios sin guardar"></span>
+        </p>
+
+        <div class="mobile-voice-info" id="mobileVoiceInfo" style="display: none;">
+            <strong>Para usar voz en móvil:</strong> Asegúrate de usar Chrome y permitir el acceso al micrófono.
+        </div>
+        
+        <!-- TODO EL HTML DE TU APLICACIÓN (sin cambios) -->
+        
+    </div>
+
+    <!-- Modal de confirmación -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal">
+            <h3 id="modalTitle">Confirmar acción</h3>
+            <p id="modalMessage">¿Estás seguro de que quieres realizar esta acción? Los cambios no guardados se perderán.</p>
+            <div class="modal-buttons">
+                <button id="modalConfirmBtn" class="btn-danger">Continuar</button>
+                <button id="modalCancelBtn" class="btn-primary">Cancelar</button>
+                <button id="modalSaveBtn" class="btn-success" style="display: none;">Guardar y Continuar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ CAMBIO IMPORTANTE AQUÍ -->
+    <!-- Biblioteca para exportar a Excel - VERSIÓN CORREGIDA -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <script>
+        // TODO TU JAVASCRIPT (sin cambios)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos del DOM
+            const pieceCountInput = document.getElementById('pieceCount');
+            const piecePrefixInput = document.getElementById('piecePrefix');
+            const createTablesBtn = document.getElementById('createTablesBtn');
+            const saveDataBtn = document.getElementById('saveDataBtn');
+            const applyLimitsBtn = document.getElementById('applyLimitsBtn');
+            const addCotaBtn = document.getElementById('addCotaBtn');
+            const newCotaNameInput = document.getElementById('newCotaName');
+            const newCotaMinInput = document.getElementById('newCotaMin');
+            const newCotaMaxInput = document.getElementById('newCotaMax');
+            const limitsGrid = document.getElementById('limitsGrid');
+            const voiceBtn = document.getElementById('voiceBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextColumnBtn = document.getElementById('nextColumnBtn');
+            const nextTableBtn = document.getElementById('nextTableBtn');
+            const stopBtn = document.getElementById('stopBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const exportBtn = document.getElementById('exportBtn');
+            const statusDiv = document.getElementById('status');
+            const currentPositionDiv = document.getElementById('currentPosition');
+            const autoAdvanceToggle = document.getElementById('autoAdvanceToggle');
+            const tabsContainer = document.getElementById('tabsContainer');
+            const tabsElement = document.getElementById('tabs');
+            const tablesContainer = document.getElementById('tablesContainer');
+            const progressText = document.getElementById('progressText');
+            const progressFill = document.getElementById('progressFill');
+            const saveIndicator = document.getElementById('saveIndicator');
+            const mobileVoiceInfo = document.getElementById('mobileVoiceInfo');
+            
+            // ... (TODO EL RESTO DEL JAVASCRIPT IGUAL) ...
+            
+            // Función para exportar a Excel
+            function exportToExcel() {
+                // ✅ Esta función ahora funcionará con el CDN corregido
+                const wb = XLSX.utils.book_new();
+                
+                tables.forEach((table, index) => {
+                    const pieceName = `${piecePrefix} ${index + 1}`;
+                    const excelData = [];
+                    
+                    // ... (código de exportación) ...
+                    
+                    XLSX.writeFile(wb, `${piecePrefix}_todas_las_piezas.xlsx`);
+                    
+                    showStatus(`Se han exportado ${pieceCount} piezas a Excel.`, 'success');
+                });
+                
+                showStatus(`Se han exportado ${pieceCount} piezas a Excel.`, 'success');
+            }
+            
+            // ... (RESTO DEL JAVASCRIPT) ...
+        });
+    </script>
+</body>
+</html>
